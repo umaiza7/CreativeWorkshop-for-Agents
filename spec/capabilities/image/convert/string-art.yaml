@@ -1,0 +1,21 @@
+capability: image.convert.string-art
+version: 1.0.0
+summary: Turn a portrait or simple picture into a nail-and-thread design that can really be built.
+inputs:
+  image:
+    type: Image
+    primary: true
+    description: a picture with clear light and dark areas; its centre square is used
+outputs:
+  archive:
+    type: Archive
+    primary: true
+    description: >-
+      ZIP with preview.png, template.svg (nail positions at real size), order.txt (the nails to wind in turn)
+      and report.json
+settings:
+  nails:    { type: integer, minimum: 60, maximum: 360, default: 200, description: "nails around the circle" }
+  lines:    { type: integer, minimum: 100, maximum: 6000, default: 2500, description: "most straight runs of thread; it stops sooner when more would not help" }
+  diameter: { type: integer, minimum: 150, maximum: 1000, default: 400, description: "width of the nail circle in millimetres" }
+  thread:   { type: number, minimum: 0.1, maximum: 1.0, default: 0.25, description: "thread thickness in millimetres" }
+deterministic: true
